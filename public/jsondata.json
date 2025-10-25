@@ -1,0 +1,74 @@
+[
+  {
+    "serviceId": 101,
+    "serviceName": "Heated Bed & Shelter Inspection",
+    "providerName": "HomeWarm Vet Services",
+    "providerEmail": "support@homewarmvet.com",
+    "price": 55,
+    "rating": 4.7,
+    "slotsAvailable": 5,
+    "description": "Veterinary check of heated beds and outdoor shelters to ensure they are safe, functional, and providing adequate warmth against severe cold.",
+    "image": "https://i.ibb.co.com/RkHDpGKD/service-pet-care-hero-825x652.webp",
+    "category": "Health & Safety"
+  },
+  {
+    "serviceId": 102,
+    "serviceName": "Moisture-Lock Paw Wax Application",
+    "providerName": "WinterWalk Groomers",
+    "providerEmail": "book@winterwalk.com",
+    "price": 20,
+    "rating": 4.9,
+    "slotsAvailable": 7,
+    "description": "Application of all-natural, moisturizing paw wax to protect pads from ice, salt, and harsh surfaces during winter walks.",
+    "image": "https://i.ibb.co.com/67RxHK3F/dog-4.png",
+    "category": "Grooming"
+  },
+  {
+    "serviceId": 103,
+    "serviceName": "Emergency Frostbite Awareness Class",
+    "providerName": "PetSafe Academy",
+    "providerEmail": "learn@petsafeacademy.org",
+    "price": 45,
+    "rating": 4.6,
+    "slotsAvailable": 10,
+    "description": "A 90-minute online course for pet owners covering signs of frostbite/hypothermia and immediate emergency care procedures.",
+    "image": "https://i.ibb.co.com/v6BRPCgZ/services-0012-shutterstock-1040117224-9bdbfa5894.png",
+    "category": "Expert Tips"
+  },
+  {
+    "serviceId": 104,
+    "serviceName": "Custom Calorie & Diet Planning",
+    "providerName": "NutriPet Wellness",
+    "providerEmail": "diet@nutripet.co",
+    "price": 60,
+    "rating": 4.8,
+    "slotsAvailable": 3,
+    "description": "Personalized consultation and diet plan adjustment to meet your pet's higher caloric needs and maintain ideal weight in winter.",
+    "image": "https://i.ibb.co.com/CpsKZhw4/care-services.jpg",
+    "category": "Nutrition"
+  },
+  {
+    "serviceId": 105,
+    "serviceName": "Long-Stay Winter Boarding (Indoor)",
+    "providerName": "WarmStay Kennels",
+    "providerEmail": "reservations@warmstay.net",
+    "price": 40,
+    "rating": 4.5,
+    "slotsAvailable": 2,
+    "description": "Secure, climate-controlled indoor boarding with individual heating access for extended periods during severe weather or travel.",
+    "image": "https://i.ibb.co.com/gbk96vKh/Pet-Business-Customer-Service-IBPSA.jpg",
+    "category": "Pet Sitting"
+  },
+  {
+    "serviceId": 106,
+    "serviceName": "Anti-Slip Boot Fitting & Training",
+    "providerName": "UrbanPaws Gear",
+    "providerEmail": "support@urbanpaws.com",
+    "price": 35,
+    "rating": 4.9,
+    "slotsAvailable": 6,
+    "description": "Expert fitting of protective, anti-slip winter boots, including a short training session to help your pet comfortably adjust to wearing them.",
+    "image": "https://i.ibb.co.com/Tp9MSFr/images.jpg",
+    "category": "Clothing"
+  }
+]
