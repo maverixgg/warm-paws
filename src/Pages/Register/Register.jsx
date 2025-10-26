@@ -1,10 +1,13 @@
-import React, { use } from 'react';
-import { Link } from 'react-router';
+import React, { use, useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../../Provider/AuthProvider';
 
 const Register = () => {
 
-    const { createUser, setUser } = use(AuthContext)
+    const { createUser, setUser, updateUser } = use(AuthContext)
+    const [passError, setPassError] = useState("")
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+    const navigate = useNavigate()
 
     const handleRegister = (e) => {
         e.preventDefault()
@@ -15,12 +18,25 @@ const Register = () => {
         const email = form.email.value
         const password = form.password.value
 
+        if (!passwordRegex.test(password)) {
+            setPassError("Your Password should have atleast one uppercase and lowercase and length must be more than 6 characters")
+            return
+        }
+
         createUser(email, password)
             .then((userCredential) => {
                 // Signed up 
                 const user = userCredential.user;
                 // console.log(user)
-                setUser(user)
+                updateUser({displayName : name, photoURL: photo}).
+                then(() => {
+                    setUser({...user, displayName : name, photoURL: photo})
+                }).catch((e) => {
+                    console.log(e)
+                    setUser(user)
+                })
+
+                navigate('/')
             })
             .catch((error) => {
                 const errorCode = error.code;
@@ -50,7 +66,6 @@ const Register = () => {
                             required
                         />
 
-                        {/* {nameError && <p className="text-xs text-error">{nameError}</p>} */}
 
                         {/* Photo URl  */}
                         <label className="label">Photo URl </label>
@@ -81,6 +96,8 @@ const Register = () => {
                             placeholder="Password"
                             required
                         />
+
+                        {passError && <p className="text-xs text-error">{passError}</p>}
 
                         <button type="submit" className="btn btn-neutral mt-4">
                             Register
