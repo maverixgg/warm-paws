@@ -1,8 +1,22 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import logo from "../../assets/logobg-removebg-preview.png"
+import { AuthContext } from '../../Provider/AuthProvider';
 
 const Navbar = () => {
+
+    const { user, logout } = use(AuthContext)
+
+    const handleLogout = () => {
+        logout().then(() => {
+            // Sign-out successful.
+            alert('logged out')
+        }).catch((error) => {
+            // An error happened.
+            alert(error)
+        })
+    }
+
     const navLinks = <>
         <NavLink to='/' className={({ isActive }) => isActive ? "text-blue-500 font-bold" : "text-gray-500"}>Home</NavLink>
         <NavLink to='/services' className={({ isActive }) => isActive ? "text-blue-500 font-bold" : "text-gray-500"} >Services</NavLink>
@@ -15,7 +29,7 @@ const Navbar = () => {
                 <div className="navbar-start">
                     <Link to='/' className='flex items-center'>
                         <h1 className='text-lg font-bold'>Warm</h1>
-                        <img src={logo} alt="" className='max-w-[80px] rounded-full' />
+                        <img src={logo} alt="" className='max-w-20 rounded-full' />
                         <h1 className='text-lg font-bold'>Paws</h1>
                     </Link>
                 </div>
@@ -25,7 +39,10 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <div className="navbar-end">
-                    <a className="btn">Login</a>
+                    {
+                        user ? <NavLink className="btn" to='/' onClick={handleLogout}>Logout</NavLink> :
+                            <NavLink className="btn" to='/auth/login' >Login</NavLink>
+                    }
                 </div>
             </div>
         </div>

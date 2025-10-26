@@ -4,6 +4,10 @@ import App from '../App';
 import Home from '../Pages/Home/Home';
 import Services from '../Pages/Services/Services';
 import Profile from '../Pages/Profile/Profile';
+import Login from '../Pages/Login/Login';
+import Register from '../Pages/Register/Register';
+import AuthLayout from '../Pages/AuthLayout/AuthLayout';
+import PrivateRoute from '../Provider/PrivateRoute';
 
 const router = createBrowserRouter([
   {
@@ -18,11 +22,27 @@ const router = createBrowserRouter([
         },
         {
             path: '/services',
-            Component: Services
+            element: <PrivateRoute>
+                <Services></Services>
+            </PrivateRoute>
         },
         {
             path: '/profile',
             Component: Profile
+        },
+        {
+            path: '/auth',
+            Component: AuthLayout,
+            children: [
+                {
+                    path: '/auth/login',
+                    Component: Login
+                },
+                {
+                    path: '/auth/register',
+                    Component: Register
+                }
+            ]
         }
     ]
   },
