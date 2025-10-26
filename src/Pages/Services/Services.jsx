@@ -1,12 +1,11 @@
 import React from 'react';
+import BookServiceForm from '../../Components/BookServiceForm/BookServiceForm';
 
 const Services = () => {
 
     
     return (
-        <div>
-            service
-        </div>
+        <BookServiceForm></BookServiceForm>
     );
 };
 

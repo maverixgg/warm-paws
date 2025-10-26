@@ -2,6 +2,7 @@ import { Outlet } from 'react-router'
 import './App.css'
 import Footer from './Components/Footer/Footer'
 import Navbar from './Components/Navbar/Navbar'
+import { ToastContainer } from 'react-toastify';
 
 function App() {
 
@@ -10,6 +11,7 @@ function App() {
       <Navbar></Navbar>
       <Outlet></Outlet>
       <Footer></Footer>
+      <ToastContainer />
     </>
   )
 }
