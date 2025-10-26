@@ -8,6 +8,7 @@ import Login from '../Pages/Login/Login';
 import Register from '../Pages/Register/Register';
 import AuthLayout from '../Pages/AuthLayout/AuthLayout';
 import PrivateRoute from '../Provider/PrivateRoute';
+import PasswordReset from '../Pages/PasswordReset/PasswordReset';
 
 const router = createBrowserRouter([
   {
@@ -46,6 +47,10 @@ const router = createBrowserRouter([
                     Component: Register
                 }
             ]
+        },
+        {
+            path: '/passreset',
+            Component: PasswordReset
         }
     ]
   },

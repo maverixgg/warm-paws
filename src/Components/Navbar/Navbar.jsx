@@ -1,5 +1,5 @@
 import React, { use } from 'react';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useNavigate } from 'react-router';
 import logo from "../../assets/logobg-removebg-preview.png"
 import { AuthContext } from '../../Provider/AuthProvider';
 import { toast } from 'react-toastify';
@@ -7,11 +7,13 @@ import { toast } from 'react-toastify';
 const Navbar = () => {
 
     const { user, logout } = use(AuthContext)
+    const navigate = useNavigate()
 
     const handleLogout = () => {
         logout().then(() => {
             // Sign-out successful.
             toast('logged out')
+            navigate('/')
         }).catch((error) => {
             // An error happened.
             toast(error)

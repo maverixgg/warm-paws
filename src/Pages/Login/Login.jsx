@@ -1,13 +1,22 @@
 import React, { use, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../Provider/AuthProvider';
+import { toast } from 'react-toastify';
+import { Eye, EyeOff } from 'lucide-react';
+
+
 
 const Login = () => {
-
     const { login } = use(AuthContext)
     const [error, setError] = useState("")
+    const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate()
     const location = useLocation()
+
+    const handleTogglePasswordShow = (event) => {
+        event.preventDefault();
+        setShowPassword(!showPassword);
+    }
 
     const handleLogin = (e) => {
         e.preventDefault()
@@ -17,7 +26,7 @@ const Login = () => {
         login(email, password).then((userCredential) => {
             // Signed in 
             const user = userCredential.user;
-            alert(user.email, "logged in")
+            toast(user.email, "logged in")
             navigate(`${location.state ? location.state : '/'}`)
         })
             .catch((error) => {
@@ -47,15 +56,23 @@ const Login = () => {
                         />
                         {/* passowrd  */}
                         <label className="label">Password</label>
-                        <input
-                            name="password"
-                            type="password"
-                            className="input"
-                            placeholder="Password"
-                            required
-                        />
+                        <div className='relative'>
+                            <input
+                                name="password"
+                                type={showPassword ? 'text' : 'password'}
+                                className="input"
+                                placeholder="Password"
+                                required
+                            />
+                            <button
+                                onClick={handleTogglePasswordShow}
+                                className="btn btn-xs top-2 right-5 absolute">
+                                {showPassword ? <EyeOff></EyeOff> : <Eye></Eye> }
+                            </button>
+                        </div>
+
                         <div>
-                            <a className="link link-hover">Forgot password?</a>
+                            <Link className="link link-hover" to='/passreset' >Forgot password?</Link>
                         </div>
 
                         {error && <p className="text-red-400 text-xs">{error}</p>}
