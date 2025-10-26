@@ -22,6 +22,7 @@ const router = createBrowserRouter([
         },
         {
             path: '/services',
+            loader: () => fetch('/jsondata.json').then(res => res.json()),
             element: <PrivateRoute>
                 <Services></Services>
             </PrivateRoute>

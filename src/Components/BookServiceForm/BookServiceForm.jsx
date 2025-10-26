@@ -10,7 +10,7 @@ const BookServiceForm = () => {
     };
 
     return (
-        <div className='py-16'>
+        <div className='py-8'>
             <section className="p-6 bg-blue-700 text-white rounded-xl shadow-2xl mb-12 max-w-3/4 m-auto">
                 <h2 className="text-3xl font-extrabold mb-4 flex items-center">
                     <Clock className="w-6 h-6 mr-3" /> Book a Service Appointment

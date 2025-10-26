@@ -2,6 +2,7 @@ import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import logo from "../../assets/logobg-removebg-preview.png"
 import { AuthContext } from '../../Provider/AuthProvider';
+import { toast } from 'react-toastify';
 
 const Navbar = () => {
 
@@ -10,10 +11,10 @@ const Navbar = () => {
     const handleLogout = () => {
         logout().then(() => {
             // Sign-out successful.
-            alert('logged out')
+            toast('logged out')
         }).catch((error) => {
             // An error happened.
-            alert(error)
+            toast(error)
         })
     }
 

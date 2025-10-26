@@ -1,11 +1,17 @@
 import React from 'react';
 import BookServiceForm from '../../Components/BookServiceForm/BookServiceForm';
+import WinterCare from '../../Components/WinterCare/WinterCare';
+import { useLoaderData } from 'react-router';
 
 const Services = () => {
 
-    
+    const petData = useLoaderData()
+
     return (
-        <BookServiceForm></BookServiceForm>
+        <>
+            <WinterCare petData={petData} ></WinterCare>
+            <BookServiceForm></BookServiceForm>
+        </>
     );
 };
 
