@@ -39,7 +39,7 @@ const HeroSlider = () => {
                         className="hero min-h-[450px]"
                         style={{ backgroundImage: 'url(https://i.ibb.co.com/gbk96vKh/Pet-Business-Customer-Service-IBPSA.jpg)' }} // Replace with your image
                     >
-                        <div className="hero-overlay bg-black bg-opacity-50"></div>
+                        <div className="hero-overlay bg-opacity-50"></div>
                         <div className="hero-content text-center text-neutral-content">
                             <div className="max-w-md">
                                 <h1 className="mb-5 text-5xl font-bold">Stay Cozy!</h1>
@@ -57,7 +57,7 @@ const HeroSlider = () => {
                         className="hero min-h-[450px]"
                         style={{ backgroundImage: 'url(https://i.ibb.co.com/67RxHK3F/dog-4.png)' }} // Replace with your image
                     >
-                        <div className="hero-overlay bg-black bg-opacity-50"></div>
+                        <div className="hero-overlay bg-opacity-50"></div>
                         <div className="hero-content text-center text-neutral-content">
                             <div className="max-w-md">
                                 <h1 className="mb-5 text-5xl font-bold">Warm Paws, Happy Pet</h1>
@@ -75,7 +75,7 @@ const HeroSlider = () => {
                         className="hero min-h-[450px]"
                         style={{ backgroundImage: 'url(https://i.ibb.co.com/v6BRPCgZ/services-0012-shutterstock-1040117224-9bdbfa5894.png)' }} // Replace with your image
                     >
-                        <div className="hero-overlay bg-black bg-opacity-50"></div>
+                        <div className="hero-overlay bg-opacity-50"></div>
                         <div className="hero-content text-center text-neutral-content">
                             <div className="max-w-md">
                                 <h1 className="mb-5 text-5xl font-bold">Winter Safety Tips</h1>

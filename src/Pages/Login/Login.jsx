@@ -7,7 +7,7 @@ import { Eye, EyeOff } from 'lucide-react';
 
 
 const Login = () => {
-    const { login } = use(AuthContext)
+    const { login, signInGoogle } = use(AuthContext)
     const [error, setError] = useState("")
     const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate()
@@ -30,11 +30,14 @@ const Login = () => {
             navigate(`${location.state ? location.state : '/'}`)
         })
             .catch((error) => {
-                // const errorCode = error.code;
                 const errorMessage = error.message;
-                // console.log(error.message)
                 setError(errorMessage)
             })
+    }
+
+    const handleGoogle = () => {
+        signInGoogle().then(res => console.log(res))
+        navigate('/')
     }
 
     return (
@@ -79,6 +82,9 @@ const Login = () => {
 
                         <button type="submit" className="btn btn-neutral mt-4">
                             Login
+                        </button>
+                        <button onClick={handleGoogle} className="btn btn-neutral mt-4">
+                            Sign In With Google
                         </button>
                         <p className="font-semibold text-center pt-5">
                             Dont't Have An Account ?{" "}

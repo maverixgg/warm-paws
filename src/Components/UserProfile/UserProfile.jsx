@@ -34,7 +34,7 @@ const UserProfile = ({ user }) => {
                 navigate('/')
                 return
             }).catch((e) => {
-                console.log(e)
+                toast(e)
                 setUser(user)
             })
     }
